@@ -24,3 +24,4 @@ SELECT setval(
     pg_get_serial_sequence('public.data_sources', 'data_source_id'),
     GREATEST((SELECT MAX(data_source_id) FROM public.data_sources), 1)
 );
+
