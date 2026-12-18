@@ -28,6 +28,11 @@ class Settings(BaseSettings):
     INBOUND_API_KEY: SecretStr
     MAPPING_ADMIN_API_KEY: SecretStr | None = None
 
+    MQTT_HOST:     str = "192.168.226.3"
+    MQTT_PORT:     int = 1883
+    MQTT_USERNAME: str = "mqttuser"
+    MQTT_PASSWORD: SecretStr | None = None
+
     DASHBOARD_LIVE_TOLERANCE_SECONDS: float = 5.0
     DASHBOARD_WS_POLL_INTERVAL_SECONDS: float = 0.1
     DASHBOARD_MAX_CHART_POINTS: int = Field(default=2000, gt=0)

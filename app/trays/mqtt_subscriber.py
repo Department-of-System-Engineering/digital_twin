@@ -10,10 +10,12 @@ from app.db import AsyncSessionLocal
 
 logger = logging.getLogger(__name__)
 
-MQTT_HOST     = "192.168.226.3"
-MQTT_PORT     = 1883
-MQTT_USERNAME = "mqttuser"
-MQTT_PASSWORD = "technical"
+from app.settings import settings
+
+MQTT_HOST     = settings.MQTT_HOST
+MQTT_PORT     = settings.MQTT_PORT
+MQTT_USERNAME = settings.MQTT_USERNAME
+MQTT_PASSWORD = settings.MQTT_PASSWORD.get_secret_value()
 
 TOPICS = [
     "festo/prod_trck/prep/read",
