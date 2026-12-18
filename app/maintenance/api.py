@@ -37,6 +37,9 @@ app = FastAPI(
 app.include_router(dashboard_router)
 app.include_router(qc_router)
 
+from ..trays.tray_routers import router as tray_router
+app.include_router(tray_router)
+
 
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
