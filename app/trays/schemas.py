@@ -9,6 +9,7 @@ class TrayEvent(BaseModel):
     nfc_tag_id:  str      = Field(..., min_length=1)
     instance_id: int      = Field(..., gt=0)
     order_id:    int      = Field(..., gt=0)
+    asset_id:    int      = Field(..., gt=0)
     time:        datetime
     status:      str      = Field(..., pattern="^(arrived|departed)$")
 
@@ -18,3 +19,4 @@ class TrayEventResponse(BaseModel):
     event_id:   int
     nfc_tag_id: str
     status:     str
+

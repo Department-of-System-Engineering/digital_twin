@@ -51,7 +51,7 @@ async def receive_tray_event(
         INSERT INTO demo_tray_events
             (tray_id, nfc_tag_id, prod_id, asset_id, order_id, status, time)
         VALUES
-            (:tray_id, :nfc_tag_id, :prod_id, 0, :order_id, :status, :time)
+            (:tray_id, :nfc_tag_id, :prod_id, :asset_id, :order_id, :status, :time)
         RETURNING event_id
     """),
     {
@@ -60,6 +60,7 @@ async def receive_tray_event(
         "prod_id":    event.instance_id,
         "order_id":   event.order_id,
         "status":     event.status,
+        "asset_id":   event.asset_id,
         "time":       event.time.replace(tzinfo=None),
     },
 )
