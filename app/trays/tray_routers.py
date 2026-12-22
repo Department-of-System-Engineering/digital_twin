@@ -7,6 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.trays.schemas import TrayEvent, TrayEventResponse
 from app.db import get_async_session
+from app.trays.schemas import TrayEvent, TrayEventResponse, SensorEvent, SensorEventResponse
 
 logger = logging.getLogger(__name__)
 
@@ -75,3 +76,41 @@ async def receive_tray_event(
         nfc_tag_id=event.nfc_tag_id,
         status=event.status,
     )
+
+
+@router.post("/sensor/", response_model=SensorEventResponse)
+async def receive_sensor_event(
+    event: SensorEvent,
+    db: Annotated[AsyncSession, Depends(get_async_session)],
+):
+    logger.info(
+        "SENSOR | asset=%s value=%s time=%s",
+        event.asset_id, event.value, event.time.isoformat(),
+    )
+
+    result = await db.execute(
+        text("""
+            INSERT INTO demo_sensor_events
+                (asset_id, value, time)
+            VALUES
+                (:asset_id, :value, :time)
+            RETURNING event_id
+        """),
+        {
+            "asset_id": event.asset_id,
+            "value":    event.value,
+            "time":     event.time.replace(tzinfo=None),
+        },
+    )
+    event_id = result.scalar_one()
+    await db.commit()
+
+    logger.info("DB | sensor event_id=%s mentve", event_id)
+
+    return SensorEventResponse(
+        received=True,
+        event_id=event_id,
+        asset_id=event.asset_id,
+        value=event.value,
+    )
+

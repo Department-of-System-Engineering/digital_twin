@@ -20,3 +20,18 @@ class TrayEventResponse(BaseModel):
     nfc_tag_id: str
     status:     str
 
+class SensorEvent(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    asset_id: int = Field(..., gt=0)
+    value:    int = Field(..., ge=0, le=1)
+    time:     datetime
+
+
+class SensorEventResponse(BaseModel):
+    received: bool
+    event_id: int
+    asset_id: int
+    value:    int
+
+    
